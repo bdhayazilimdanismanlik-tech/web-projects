@@ -103,6 +103,24 @@ class Reference(BaseModel):
 async def root():
     return {"message": "BDHA Danışmanlık API"}
 
+@api_router.get("/health")
+async def health_check():
+    """Health check endpoint for deployment readiness"""
+    try:
+        # Check MongoDB connection
+        await db.command("ping")
+        return {
+            "status": "healthy",
+            "database": "connected",
+            "service": "BDHA Danışmanlık API"
+        }
+    except Exception as e:
+        return {
+            "status": "unhealthy",
+            "database": "disconnected",
+            "error": str(e)
+        }
+
 # Contact Form Routes
 @api_router.post("/contact", response_model=ContactForm)
 async def submit_contact_form(input: ContactFormCreate):
