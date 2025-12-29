@@ -1,34 +1,139 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* BDHA Danışmanlık Custom Styles */
+
+.hero-gradient {
+    background: linear-gradient(135deg, rgba(42, 157, 143, 0.05) 0%, rgba(231, 111, 81, 0.05) 100%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+.service-card {
+    @apply relative overflow-hidden rounded-3xl bg-white p-8 transition-all duration-300 border border-[#264653]/5;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.service-card:hover {
+    @apply shadow-xl -translate-y-1;
 }
 
-.App-link {
-    color: #61dafb;
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #2A9D8F, #E76F51);
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.service-card:hover::before {
+    transform: scaleX(1);
+}
+
+.stat-card {
+    @apply text-center p-6;
+}
+
+.stat-number {
+    @apply text-5xl font-bold text-[#E76F51];
+    font-family: 'Outfit', sans-serif;
+}
+
+.btn-primary {
+    @apply h-12 px-8 rounded-full font-medium transition-all duration-200 bg-[#2A9D8F] hover:bg-[#2A9D8F]/90 text-white;
+}
+
+.btn-primary:hover {
+    transform: scale(1.02);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+.btn-secondary {
+    @apply h-12 px-8 rounded-full border-2 border-[#264653]/10 hover:border-[#264653] bg-transparent text-[#264653] transition-all duration-200;
+}
+
+.btn-secondary:hover {
+    transform: scale(1.02);
+}
+
+.section-container {
+    @apply container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl;
+}
+
+.section-spacing {
+    @apply py-20 md:py-32;
+}
+
+/* Navigation styles */
+.nav-link {
+    @apply relative text-[#264653] hover:text-[#2A9D8F] transition-colors duration-200 font-medium;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #2A9D8F;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Blog card styles */
+.blog-card {
+    @apply rounded-2xl overflow-hidden bg-white transition-all duration-300 border border-[#264653]/5;
+}
+
+.blog-card:hover {
+    @apply shadow-lg -translate-y-1;
+}
+
+/* Testimonial styles */
+.testimonial-card {
+    @apply p-8 rounded-2xl bg-white border border-[#264653]/5;
+}
+
+/* Form styles */
+.form-input {
+    @apply w-full h-12 rounded-xl border border-[#264653]/20 bg-white px-4 transition-all duration-200;
+}
+
+.form-input:focus {
+    @apply border-[#2A9D8F] ring-2 ring-[#2A9D8F]/20 outline-none;
+}
+
+.form-textarea {
+    @apply w-full rounded-xl border border-[#264653]/20 bg-white p-4 transition-all duration-200 min-h-[120px];
+}
+
+.form-textarea:focus {
+    @apply border-[#2A9D8F] ring-2 ring-[#2A9D8F]/20 outline-none;
+}
+
+/* Footer styles */
+.footer-link {
+    @apply text-[#264653]/70 hover:text-[#2A9D8F] transition-colors duration-200;
+}
+
+/* Mobile menu */
+.mobile-menu {
+    @apply fixed inset-0 bg-white z-50 flex flex-col p-6;
+}
+
+/* Image masks */
+.image-mask {
+    clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+/* Subtle background patterns */
+.pattern-dots {
+    background-image: radial-gradient(#264653 1px, transparent 1px);
+    background-size: 20px 20px;
+    opacity: 0.03;
 }
