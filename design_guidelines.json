@@ -1,0 +1,147 @@
+{
+  "design_system": {
+    "typography": {
+      "font_family": {
+        "heading": "Outfit, sans-serif",
+        "body": "Plus Jakarta Sans, sans-serif",
+        "accent": "Fraunces, serif"
+      },
+      "scale": {
+        "h1": "text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight",
+        "h2": "text-4xl md:text-5xl font-semibold tracking-tight",
+        "h3": "text-2xl md:text-3xl font-medium",
+        "body_lg": "text-lg md:text-xl leading-relaxed",
+        "body_base": "text-base leading-relaxed text-muted-foreground",
+        "caption": "text-sm font-medium uppercase tracking-widest text-muted-foreground"
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "name": "Soft Teal",
+          "hex": "#2A9D8F",
+          "tailwind": "hsl(173, 58%, 39%)"
+        },
+        "secondary": {
+          "name": "Soft Coral",
+          "hex": "#E76F51",
+          "tailwind": "hsl(12, 76%, 61%)"
+        },
+        "accent": {
+          "name": "Golden Sand",
+          "hex": "#E9C46A",
+          "tailwind": "hsl(43, 74%, 66%)"
+        },
+        "background": {
+          "name": "Warm White",
+          "hex": "#FDFBF7",
+          "tailwind": "hsl(40, 20%, 98%)"
+        },
+        "foreground": {
+          "name": "Deep Navy",
+          "hex": "#264653",
+          "tailwind": "hsl(197, 37%, 24%)"
+        }
+      },
+      "usage": {
+        "background": "bg-[#FDFBF7]",
+        "text_primary": "text-[#264653]",
+        "text_secondary": "text-[#264653]/80",
+        "primary_button": "bg-[#2A9D8F] hover:bg-[#2A9D8F]/90 text-white",
+        "secondary_button": "bg-[#E76F51] hover:bg-[#E76F51]/90 text-white",
+        "border_subtle": "border-[#264653]/10"
+      }
+    },
+    "visual_enhancers": {
+      "radius": "rounded-2xl",
+      "shadows": {
+        "card": "shadow-[0_8px_30px_rgb(0,0,0,0.04)]",
+        "hover": "shadow-[0_8px_30px_rgb(0,0,0,0.08)]"
+      },
+      "gradients": {
+        "hero_overlay": "bg-gradient-to-r from-[#FDFBF7] via-[#FDFBF7]/80 to-transparent",
+        "subtle_glow": "bg-gradient-to-tr from-[#2A9D8F]/10 to-[#E76F51]/10"
+      }
+    },
+    "layout": {
+      "container": "container mx-auto px-4 md:px-6 lg:px-8 max-w-7xl",
+      "section_spacing": "py-20 md:py-32",
+      "grid_gap": "gap-8 md:gap-12"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "h-12 px-8 rounded-full font-medium transition-all hover:scale-105 active:scale-95",
+      "secondary": "h-12 px-8 rounded-full border-2 border-[#264653]/10 hover:border-[#264653] bg-transparent text-[#264653] transition-all"
+    },
+    "cards": {
+      "service_card": "group relative overflow-hidden rounded-3xl bg-white p-8 transition-all hover:shadow-xl border border-[#264653]/5",
+      "feature_card": "rounded-2xl bg-[#2A9D8F]/5 p-6 hover:bg-[#2A9D8F]/10 transition-colors"
+    },
+    "inputs": {
+      "default": "h-12 rounded-xl border-[#264653]/20 bg-white px-4 focus:border-[#2A9D8F] focus:ring-2 focus:ring-[#2A9D8F]/20"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_main": {
+        "url": "https://images.pexels.com/photos/35335985/pexels-photo-35335985.jpeg",
+        "alt": "Diverse corporate team meeting in modern office",
+        "usage": "Hero section right side or background"
+      },
+      "service_staffing": {
+        "url": "https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg",
+        "alt": "Professional business handshake",
+        "usage": "Staffing and Recruitment service card"
+      },
+      "service_isg": {
+        "url": "https://images.pexels.com/photos/5846261/pexels-photo-5846261.jpeg",
+        "alt": "Industrial worker with safety helmet",
+        "usage": "ISG (Health & Safety) service card"
+      },
+      "service_training": {
+        "url": "https://images.pexels.com/photos/35335989/pexels-photo-35335989.jpeg",
+        "alt": "Corporate training workshop presentation",
+        "usage": "Training and Consulting service card"
+      },
+      "contact_building": {
+        "url": "https://images.unsplash.com/photo-1694702702714-a48c5fabdaf3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBvZmZpY2UlMjBidWlsZGluZyUyMGV4dGVyaW9yJTIwZ2xhc3N8ZW58MHx8fHwxNzY2OTk4Mzg2fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Modern office building exterior",
+        "usage": "Contact page or footer background"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width={1.5} className='text-[#2A9D8F]'"
+    }
+  },
+  "page_strategies": {
+    "home": {
+      "hero": "Split layout. Left: Bold typography with 'Soft Teal' accent words. Right: Organic shaped image mask of the team.",
+      "services_preview": "Bento grid layout. 3 columns. Highlight 'Personel Temini' as the largest card.",
+      "stats": "Simple row with large numbers in 'Soft Coral' and labels in 'Deep Navy'."
+    },
+    "services": {
+      "layout": "Detailed cards with icons. Use 'Soft Teal' background for the active service.",
+      "cta": "Strong 'Ready to hire?' section at the bottom with 'Soft Coral' background."
+    },
+    "about": {
+      "story": "Timeline layout using vertical lines. Use the 'Handshake' image for the 'Values' section.",
+      "team": "Grid of circular avatars with hover effects showing social links."
+    },
+    "contact": {
+      "layout": "Two column. Left: Contact Info & Map. Right: Clean form with 'Soft Teal' focus states."
+    }
+  },
+  "universal_guidelines": [
+    "Use 'Outfit' for all headings to give a friendly yet professional look.",
+    "Avoid pure black. Use the 'Deep Navy' (#264653) for all primary text.",
+    "Use generous padding (py-24) between sections to create a feeling of luxury and calm.",
+    "Buttons should be pill-shaped (rounded-full) to match the 'Soft' aesthetic.",
+    "Images should have rounded corners (rounded-2xl or rounded-3xl) - no sharp edges.",
+    "Use 'lucide-react' icons with thin strokes (1.5px) for elegance.",
+    "Ensure all interactive elements have a 'data-testid' attribute.",
+    "Do not use gradients for text. Keep text solid for readability.",
+    "Use 'sonner' for toast notifications."
+  ]
+}
