@@ -114,8 +114,8 @@ async def submit_contact_form(input: ContactFormCreate):
     return contact_obj
 
 @api_router.get("/contact", response_model=List[ContactForm])
-async def get_contact_forms():
-    forms = await db.contact_forms.find({}, {"_id": 0}).to_list(1000)
+async def get_contact_forms(skip: int = 0, limit: int = 50):
+    forms = await db.contact_forms.find({}, {"_id": 0}).skip(skip).limit(limit).to_list(limit)
     for form in forms:
         if isinstance(form['created_at'], str):
             form['created_at'] = datetime.fromisoformat(form['created_at'])
@@ -132,8 +132,8 @@ async def submit_career_application(input: CareerApplicationCreate):
     return app_obj
 
 @api_router.get("/careers/applications", response_model=List[CareerApplication])
-async def get_career_applications():
-    apps = await db.career_applications.find({}, {"_id": 0}).to_list(1000)
+async def get_career_applications(skip: int = 0, limit: int = 50):
+    apps = await db.career_applications.find({}, {"_id": 0}).skip(skip).limit(limit).to_list(limit)
     for app in apps:
         if isinstance(app['created_at'], str):
             app['created_at'] = datetime.fromisoformat(app['created_at'])
@@ -141,8 +141,8 @@ async def get_career_applications():
 
 # Blog Routes
 @api_router.get("/blog", response_model=List[BlogPost])
-async def get_blog_posts():
-    posts = await db.blog_posts.find({"published": True}, {"_id": 0}).sort("created_at", -1).to_list(100)
+async def get_blog_posts(skip: int = 0, limit: int = 20):
+    posts = await db.blog_posts.find({"published": True}, {"_id": 0}).sort("created_at", -1).skip(skip).limit(limit).to_list(limit)
     for post in posts:
         if isinstance(post['created_at'], str):
             post['created_at'] = datetime.fromisoformat(post['created_at'])
@@ -171,8 +171,8 @@ async def create_blog_post(input: BlogPostCreate):
 
 # References Routes
 @api_router.get("/references", response_model=List[Reference])
-async def get_references():
-    refs = await db.references.find({}, {"_id": 0}).to_list(100)
+async def get_references(skip: int = 0, limit: int = 20):
+    refs = await db.references.find({}, {"_id": 0}).skip(skip).limit(limit).to_list(limit)
     for ref in refs:
         if isinstance(ref['created_at'], str):
             ref['created_at'] = datetime.fromisoformat(ref['created_at'])
